@@ -8,28 +8,38 @@ package com.raredall.array;
 public class Solution34 {
 
     public int[] searchRange(int[] nums, int target) {
-        int left = binarySearch(nums, target, true);
-        int right = binarySearch(nums, target, false) - 1;
-        if (left <= right && right < nums.length && nums[left] == target && nums[right] == target) {
-            return new int[]{left, right};
+        int left = binarySearch(nums, 0, nums.length, target, true);
+        if (left < 0) {
+            return new int[] { -1, -1 };
         }
-        return new int[]{-1, -1};
+        int right = binarySearch(nums, left, nums.length, target, false);
+        return new int[] { left, right };
     }
 
-    private int binarySearch(int[] nums, int target, boolean equal) {
-        int left = 0;
-        int right = nums.length - 1;
-        int ans = nums.length;
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
-            if (nums[mid] > target || (equal && nums[mid] >= target)) {
-                right = mid - 1;
-                ans = mid;
-            } else {
-                left = mid + 1;
+    private int binarySearch(int[] a, int fromIndex, int toIndex, int target, boolean lower) {
+        int low = fromIndex;
+        int high = toIndex - 1;
+        int resultIndex = -1;
+        while (low <= high) {
+            int mid = (low + high) >>> 1;
+            int midVal = a[mid];
+            if (midVal < target) {
+                low = mid + 1;
+            }
+            else if (midVal > target) {
+                high = mid - 1;
+            }
+            else {
+                resultIndex = mid;
+                if (lower) {
+                    high = mid - 1;
+                }
+                else {
+                    low = mid + 1;
+                }
             }
         }
-        return ans;
+        return resultIndex;
     }
 
 }
