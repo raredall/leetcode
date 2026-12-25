@@ -1,4 +1,4 @@
-package com.raredall.array;
+package com.raredall.array.binarysearch;
 
 import java.util.Arrays;
 
