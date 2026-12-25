@@ -13,31 +13,32 @@ public class Solution59 {
         int top = 0;
         int bottom = n - 1;
         int num = 0;
-        int[][] res = new int[n][n];
+        int max = n * n;
+        int[][] result = new int[n][n];
 
-        while (num < n * n) {
+        while (num < max) {
             for (int i = left; i <= right; i++) {
-                res[top][i] = ++num;
+                result[top][i] = ++num;
             }
             top++;
 
             for (int i = top; i <= bottom; i++) {
-                res[i][right] = ++num;
+                result[i][right] = ++num;
             }
             right--;
 
             for (int i = right; i >= left; i--) {
-                res[bottom][i] = ++num;
+                result[bottom][i] = ++num;
             }
             bottom--;
 
             for (int i = bottom; i >= top; i--) {
-                res[i][left] = ++num;
+                result[i][left] = ++num;
             }
             left++;
         }
 
-        return res;
+        return result;
     }
 
 }
